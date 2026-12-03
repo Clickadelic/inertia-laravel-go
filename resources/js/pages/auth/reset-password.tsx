@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import FormInput from "@/components/shared/form-input";
 
 export default function ResetPassword() {
-	const form = useForm({ email: "", password: "" });
+	const form = useForm({ email: "" });
 
 	function submit(event: ChangeEvent<HTMLFormElement>) {
 		event.preventDefault();
