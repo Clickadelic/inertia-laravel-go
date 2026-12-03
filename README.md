@@ -51,15 +51,21 @@ To deploy changes, copy the updated project to the machine and run `docker compo
 
 The Docker stack starts with a new MySQL database; it does not import an existing SQLite or PostgreSQL database.
 
-### Docker frontend development
+### Docker development
 
-For React and CSS hot reload, start the stack with the development override:
+For hot reload, start the stack with the development override:
 
 ```sh
 docker compose --env-file .env.docker -f compose.yaml -f compose.dev.yaml up -d --build
 ```
 
-Open <http://localhost:8000>. Changes under `resources/js` and `resources/css` update through Vite without rebuilding. The development server is available only on localhost. This override enables debug mode, so do not expose the app to an untrusted network. Go code and embedded views still require a rebuild; rerun the command above after changing them or frontend dependencies.
+Open <http://localhost:8000>. Changes under `resources/js` and `resources/css` update through Vite without rebuilding. Changes to Go files and embedded HTML views automatically restart the app, queue worker, and scheduler; refresh the page after the app restarts. Database migrations must still be run explicitly after adding one. Rebuild the development images after changing frontend dependencies. The Vite server is available only on localhost. This override enables debug mode, so do not expose the app to an untrusted network.
+
+Run new migrations with:
+
+```sh
+docker compose --env-file .env.docker -f compose.yaml -f compose.dev.yaml run --rm app go run . migrate
+```
 
 To return to the production-style stack, run:
 

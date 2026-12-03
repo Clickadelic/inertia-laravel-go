@@ -1,13 +1,45 @@
 services:
   app:
+    image: ${COMPOSE_PROJECT_NAME}-dev:local
+    build:
+      context: .
+      target: development
+    entrypoint: []
+    command: ["node", "/opt/node_modules/nodemon/bin/nodemon.js", "--legacy-watch", "--watch", ".", "--ext", "go,mod,sum,html", "--delay", "300ms", "--signal", "SIGTERM", "--exec", "go run ."]
     environment:
       APP_ENV: local
       APP_DEBUG: "true"
     volumes:
+      - .:/app
       - ./public:/app/public
     depends_on:
       vite:
         condition: service_started
+
+  migrate:
+    build:
+      context: .
+      target: runtime
+
+  worker:
+    image: ${COMPOSE_PROJECT_NAME}-dev:local
+    entrypoint: []
+    command: ["node", "/opt/node_modules/nodemon/bin/nodemon.js", "--legacy-watch", "--watch", ".", "--ext", "go,mod,sum,html", "--delay", "300ms", "--signal", "SIGTERM", "--exec", "go run . queue:work"]
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+    volumes:
+      - .:/app
+
+  scheduler:
+    image: ${COMPOSE_PROJECT_NAME}-dev:local
+    entrypoint: []
+    command: ["node", "/opt/node_modules/nodemon/bin/nodemon.js", "--legacy-watch", "--watch", ".", "--ext", "go,mod,sum,html", "--delay", "300ms", "--signal", "SIGTERM", "--exec", "go run . schedule:work"]
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+    volumes:
+      - .:/app
 
   vite:
     image: ${COMPOSE_PROJECT_NAME}-vite:local
