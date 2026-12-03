@@ -9,7 +9,7 @@ export default function ResetPassword() {
 
 	function submit(event: ChangeEvent<HTMLFormElement>) {
 		event.preventDefault();
-		form.post("/auth/reset-password", { onFinish: () => form.reset("password") });
+		form.post("/auth/reset-password");
 	}
 
 	return (
