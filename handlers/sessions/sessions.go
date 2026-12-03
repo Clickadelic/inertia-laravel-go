@@ -13,10 +13,20 @@ type Login struct {
 	Password string `json:"password"`
 }
 
+type ForgotPassword struct {
+	Email string `json:"email" transform:"lowercase"`
+}
+
 func (f *Login) Rules() validation.Rules {
 	return validation.For(f,
 		rule.Field(&f.Email, rule.Required, rule.Email),
 		rule.Field(&f.Password, rule.Required),
+	)
+}
+
+func (f *ForgotPassword) Rules() validation.Rules {
+	return validation.For(f,
+		rule.Field(&f.Email, rule.Required, rule.Email),
 	)
 }
 

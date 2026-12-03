@@ -24,7 +24,8 @@ export default function AuthLayout({ children, heading, subheading, className }:
 				<main className="bg-white dark:bg-neutral-900 p-8 rounded-sm">
 					<div className="flex flex-col items-center justify-center gap-2 mb-5">
 						<h1 className="text-3xl font-semibold">
-							<Link href="/" className="text-primary hover:opacity-80" title="Go to homepage">
+							<Link href="/" className="flex gap-2 items-center justify-center text-primary hover:opacity-80" title="Go to homepage">
+								<img src="/favicon.svg" alt="Logo" className="inline-block size-6" />
 								Laravel <span className="italic">Go</span>
 							</Link>
 						</h1>

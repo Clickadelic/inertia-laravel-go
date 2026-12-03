@@ -25,6 +25,9 @@ func Web(route *routing.Router, cfg *config.Config) {
 		route.Get("/auth/register", auth.Register)
 		route.Post("/auth/register", registrations.Store).
 			Middleware(middleware.ThrottlePerMinute(5).WithBucket("register"))
+		route.Get("/auth/forgot-password", auth.ForgotPassword)
+		route.Post("/auth/forgot-password", auth.ForgotPasswordPost).
+			Middleware(middleware.ThrottlePerMinute(5).WithBucket("forgot-password"))
 	})
 
 	route.Middleware(goauth.Authenticate{}).Group(func(route *routing.Router) {

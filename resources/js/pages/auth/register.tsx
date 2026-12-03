@@ -17,7 +17,7 @@ export default function Register() {
 			<form className="flex flex-col gap-2 mb-3" onSubmit={submit}>
 				<FormInput type="text" autoComplete="name" name="name" placeholder="Name" aria-label="Name" value={form.data.name} onChange={event => form.setData("name", event.target.value)} />
 				{form.errors.name && (
-					<p role="alert" className="text-sm text-red-600">
+					<p role="alert" className="text-sm text-destructive">
 						{form.errors.name}
 					</p>
 				)}
@@ -31,7 +31,7 @@ export default function Register() {
 					onChange={event => form.setData("email", event.target.value)}
 				/>
 				{form.errors.email && (
-					<p role="alert" className="text-sm text-red-600">
+					<p role="alert" className="text-sm text-destructive">
 						{form.errors.email}
 					</p>
 				)}
@@ -45,7 +45,7 @@ export default function Register() {
 					onChange={event => form.setData("password", event.target.value)}
 				/>
 				{form.errors.password && (
-					<p role="alert" className="text-sm text-red-600">
+					<p role="alert" className="text-sm text-destructive">
 						{form.errors.password}
 					</p>
 				)}
@@ -59,7 +59,7 @@ export default function Register() {
 					onChange={event => form.setData("password_confirmation", event.target.value)}
 				/>
 				{form.errors.password_confirmation && (
-					<p role="alert" className="text-sm text-red-600">
+					<p role="alert" className="text-sm text-destructive">
 						{form.errors.password_confirmation}
 					</p>
 				)}

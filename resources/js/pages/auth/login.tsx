@@ -25,7 +25,7 @@ export default function Login() {
 					onChange={event => form.setData("email", event.target.value)}
 				/>
 				{form.errors.email && (
-					<p role="alert" className="text-sm bg-rose-200 border-rose-600 text-rose-600 px-2 py-1 rounded-sm mb-3">
+					<p role="alert" className="text-sm bg-rose-200 border-destructive text-destructive px-2 py-1 rounded-sm mb-3">
 						{form.errors.email}
 					</p>
 				)}
@@ -39,7 +39,7 @@ export default function Login() {
 					onChange={event => form.setData("password", event.target.value)}
 				/>
 				{form.errors.password && (
-					<p role="alert" className="text-sm bg-rose-200 border-rose-600 text-rose-600 px-1.5 py-1 rounded-xs mb-3">
+					<p role="alert" className="text-sm bg-rose-200 border-destructive text-destructive px-1.5 py-1 rounded-xs mb-3">
 						{form.errors.password}
 					</p>
 				)}

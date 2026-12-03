@@ -13,7 +13,7 @@ export default function ResetPassword() {
 	}
 
 	return (
-		<AuthLayout heading="Reset Password" subheading="Enter your email to reset your password">
+		<AuthLayout heading="Reset Password" subheading="Reset your password with e-mail">
 			<form className="flex flex-col gap-2 mb-3" onSubmit={submit}>
 				<FormInput
 					type="email"
