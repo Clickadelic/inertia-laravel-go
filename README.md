@@ -25,6 +25,32 @@ Laravel for Go has extensive and thorough [documentation](https://laravel.com/go
 
 Set `DATABASE_URL=sqlite:storage/database.sqlite` in `.env`, then run `laravel migrate` and `laravel dev`. SQLite creates the database file automatically. PostgreSQL remains supported if you configure its connection URL instead.
 
+## Running with Docker and MySQL
+
+Install Docker Engine and Docker Compose on the other machine, then copy or clone this project there. This is a standalone Compose stack; it does not depend on other Docker projects. It builds the frontend and Go application and runs MySQL, migrations, the web server, a queue worker, and the scheduler.
+
+1. Copy `.env.docker.example` to `.env.docker`. Set different, long random alphanumeric values for `MYSQL_PASSWORD` and `MYSQL_ROOT_PASSWORD`. Alphanumeric passwords avoid URL-encoding issues in the database connection string.
+2. Build the image and generate an application key:
+
+   ```sh
+   docker compose --env-file .env.docker build
+   docker compose --env-file .env.docker run --rm --no-deps app key:generate --show
+   ```
+
+3. Copy the printed key, including `base64:`, into `APP_KEY` in `.env.docker`. Keep this file and key secret and back them up; changing the key makes existing encrypted data unreadable.
+4. Start the stack:
+
+   ```sh
+   docker compose --env-file .env.docker up -d
+   docker compose --env-file .env.docker logs -f
+   ```
+
+Open <http://localhost:8000>. Migrations run automatically before the app and background processes start. MySQL is not exposed on the host. The web port binds to `127.0.0.1` by default; to access it from another device, set `APP_BIND_ADDRESS=0.0.0.0`, adjust `APP_URL` to the reachable address, and use a firewall and HTTPS as appropriate. Set `APP_PORT` to change the host port and update `APP_URL` to match.
+
+To deploy changes, copy the updated project to the machine and run `docker compose --env-file .env.docker up -d --build`. Run `docker compose --env-file .env.docker down` to stop it. MySQL data and application storage persist in Docker volumes; back up both volumes and `.env.docker` before moving machines. Do not use `down -v` unless you intend to delete those volumes. MySQL initializes its credentials only on first creation, so editing passwords later does not change existing database accounts.
+
+The Docker stack starts with a new MySQL database; it does not import an existing SQLite or PostgreSQL database.
+
 ## Code of Conduct
 
 In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).

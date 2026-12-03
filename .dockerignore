@@ -1,0 +1,11 @@
+.git
+.agents
+.env*
+node_modules
+public/build
+public/hot
+bootstrap/ssr
+storage
+app
+app.exe
+x-files

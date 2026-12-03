@@ -1,0 +1,73 @@
+services:
+  app:
+    image: ${COMPOSE_PROJECT_NAME}-app:local
+    build: .
+    restart: unless-stopped
+    env_file: .env.docker
+    environment: &app-environment
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: "8000"
+      DATABASE_URL: mysql://app:${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env.docker}@db:3306/app
+    ports:
+      - "${APP_BIND_ADDRESS:-127.0.0.1}:${APP_PORT:-8000}:8000"
+    volumes: &app-volumes
+      - app-storage:/app/storage
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    stop_grace_period: 30s
+
+  migrate:
+    image: ${COMPOSE_PROJECT_NAME}-app:local
+    env_file: .env.docker
+    environment: *app-environment
+    command: ["migrate", "--force"]
+    volumes: *app-volumes
+    depends_on:
+      db:
+        condition: service_healthy
+
+  worker:
+    image: ${COMPOSE_PROJECT_NAME}-app:local
+    restart: unless-stopped
+    env_file: .env.docker
+    environment: *app-environment
+    command: ["queue:work"]
+    volumes: *app-volumes
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    stop_grace_period: 30s
+
+  scheduler:
+    image: ${COMPOSE_PROJECT_NAME}-app:local
+    restart: unless-stopped
+    env_file: .env.docker
+    environment: *app-environment
+    command: ["schedule:work"]
+    volumes: *app-volumes
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    stop_grace_period: 30s
+
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: app
+      MYSQL_USER: app
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env.docker}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env.docker}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+volumes:
+  mysql-data:
+  app-storage:
