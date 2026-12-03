@@ -1,18 +1,11 @@
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
+import type { ComponentProps } from 'react';
 
-interface InputProps {
-	type?: "text" | "password" | "email" | "number" | "tel" | "url" | "";
-	name: string;
-	autocomplete?: string;
-	placeholder?: string;
-	className?: string;
-}
-
-export default function FormInput({ className, type, placeholder, name, autocomplete }: InputProps){
+export default function FormInput({ className, ...props }: ComponentProps<'input'>){
 	return (
 		<div className="bg-white/30 dark:bg-slate-900/30 p-1 rounded-sm">
-			<Input name={name} type={type ?? "text"} placeholder={placeholder ?? "Placeholder"} className={cn("bg-white dark:bg-neutral-900 rounded-sm px-3 py-2", className)} />
+			<Input {...props} className={cn("bg-white dark:bg-neutral-900 rounded-sm px-3 py-2", className)} />
 		</div>
 	)
 }
