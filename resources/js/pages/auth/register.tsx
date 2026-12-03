@@ -8,6 +8,7 @@ export default function Register() {
 		<AuthLayout heading="Register" subheading="Create a new account">
 			<form className="flex flex-col gap-2 mb-3">
 				<FormInput type="text" autocomplete="username" name="username" placeholder="Username" />
+				<FormInput type="email" autocomplete="email" name="email" placeholder="Email" />
 				<FormInput type="password" autocomplete="new-password" name="password" placeholder="Password" />
 				<Button type="submit">Register</Button>
 			</form>
