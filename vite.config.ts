@@ -35,6 +35,8 @@ export default defineConfig({
     ]),
     server: {
         host: 'localhost',
+        origin: process.env.VITE_DEV_SERVER_ORIGIN,
+        cors: process.env.VITE_DEV_APP_ORIGIN ? { origin: process.env.VITE_DEV_APP_ORIGIN } : undefined,
         watch: { ignored: ['**/storage/**'] },
     },
 });

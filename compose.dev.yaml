@@ -1,0 +1,28 @@
+services:
+  app:
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+    volumes:
+      - ./public:/app/public
+    depends_on:
+      vite:
+        condition: service_started
+
+  vite:
+    image: ${COMPOSE_PROJECT_NAME}-vite:local
+    build:
+      context: .
+      target: frontend
+    command: ["npm", "run", "dev:vite", "--", "--host", "0.0.0.0", "--port", "5173", "--strictPort"]
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+      VITE_DEV_SERVER_ORIGIN: http://localhost:5173
+      VITE_DEV_APP_ORIGIN: ${APP_URL:-http://localhost:8000}
+    ports:
+      - "127.0.0.1:5173:5173"
+    volumes:
+      - ./resources:/app/resources
+      - ./public:/app/public
+      - ./vite.config.ts:/app/vite.config.ts:ro
+      - ./tsconfig.json:/app/tsconfig.json:ro

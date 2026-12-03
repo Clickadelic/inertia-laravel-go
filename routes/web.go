@@ -13,7 +13,9 @@ import (
 
 func Web(route *routing.Router, cfg *config.Config) {
 	route.Get("/", welcome.Show)
+	// Auth Routes
 	route.Get("/auth/login", auth.Login)
+	route.Get("/auth/register", auth.Register)
 
 	route.Fallback(func(*web.Request) *web.Response {
 		return web.Abort(http.StatusNotFound)

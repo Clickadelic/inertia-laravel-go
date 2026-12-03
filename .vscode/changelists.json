@@ -1,0 +1,32 @@
+{
+  "changelists": [
+    {
+      "name": "Default",
+      "files": [
+        "README.md",
+        "handlers/auth/login.go",
+        "package-lock.json",
+        "package.json",
+        "resources/js/layouts/auth-layout.tsx",
+        "resources/js/pages/auth/login/index.tsx",
+        "routes/web.go",
+        "vite.config.ts",
+        "compose.dev.yaml",
+        "handlers/auth/register.go",
+        "resources/js/pages/auth/login.tsx",
+        "resources/js/pages/auth/register.tsx",
+        "tests/feature/auth_test.go",
+        ".vscode/changelists.json",
+        "resources/css/app.css",
+        "components.json",
+        "resources/js/components/ui/input.tsx",
+        "resources/js/lib/utils.ts",
+        "resources/js/app.tsx",
+        "resources/js/components/shared/form-input.tsx",
+        "resources/js/components/ui/button.tsx",
+        "resources/js/components/shared/background-image.tsx"
+      ]
+    }
+  ],
+  "active": "Default"
+}

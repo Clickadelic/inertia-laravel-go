@@ -51,6 +51,23 @@ To deploy changes, copy the updated project to the machine and run `docker compo
 
 The Docker stack starts with a new MySQL database; it does not import an existing SQLite or PostgreSQL database.
 
+### Docker frontend development
+
+For React and CSS hot reload, start the stack with the development override:
+
+```sh
+docker compose --env-file .env.docker -f compose.yaml -f compose.dev.yaml up -d --build
+```
+
+Open <http://localhost:8000>. Changes under `resources/js` and `resources/css` update through Vite without rebuilding. The development server is available only on localhost. This override enables debug mode, so do not expose the app to an untrusted network. Go code and embedded views still require a rebuild; rerun the command above after changing them or frontend dependencies.
+
+To return to the production-style stack, run:
+
+```sh
+docker compose --env-file .env.docker -f compose.yaml -f compose.dev.yaml down
+docker compose --env-file .env.docker up -d --build
+```
+
 ## Code of Conduct
 
 In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
