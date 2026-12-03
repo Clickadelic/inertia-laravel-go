@@ -15,7 +15,7 @@ import { useTheme } from "@/components/shared/theme-provider";
  *
  * When the user clicks on an item, the theme of the application is set to the corresponding corresponding item.
  */
-export default function DarkmodeToggle() {
+export default function ThemeToggle() {
 	const { setTheme } = useTheme();
 
 	return (

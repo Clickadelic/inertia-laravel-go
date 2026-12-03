@@ -1,4 +1,4 @@
-import DarkmodeToggle from "@/components/shared/darkmode-toggle";
+import ThemeToggle from "@/components/shared/theme-toggle";
 import { Link } from "@inertiajs/react";
 import AppLogo from "@/components/shared/app-logo";
 
@@ -12,7 +12,16 @@ export default function PublicLayout({ children }: PublicLayoutProps) {
 			<header className="w-full flex items-center justify-between">
 				<div className="container mx-auto flex items-center justify-between p-3">
 					<AppLogo />
-					<DarkmodeToggle />
+					<nav>
+						<ul className="flex gap-2">
+							<li>
+								<Link href="/">Home</Link>
+							</li>
+							<li>
+								<ThemeToggle />
+							</li>
+						</ul>
+					</nav>
 				</div>
 			</header>
 			<main className="container mx-auto grow p-3">{children}</main>
