@@ -21,11 +21,11 @@ export default function AuthLayout({ children, heading, subheading, className }:
 	return (
 		<BackgroundImage className="min-h-svh flex flex-col items-center justify-center">
 			<div className={cn("bg-slate-100/30	p-1 rounded backdrop-blur max-w-84 w-full", className)}>
-				<main className="bg-white dark:bg-neutral-900 p-8 rounded">
+				<main className="bg-white dark:bg-neutral-900 p-8 rounded-sm">
 					<div className="flex flex-col items-center justify-center gap-2 mb-5">
 						<h1 className="text-3xl font-semibold">
-							<Link href="/" className="hover:opacity-80" title="Go to homepage">
-								Laravel Go
+							<Link href="/" className="text-primary hover:opacity-80" title="Go to homepage">
+								Laravel <span className="italic">Go</span>
 							</Link>
 						</h1>
 						<h2 className="text-xl font-medium text-gray-900 dark:text-gray-300">{heading}</h2>
