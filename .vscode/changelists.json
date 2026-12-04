@@ -3,8 +3,10 @@
     {
       "name": "Default",
       "files": [
-        "resources/views/app.html",
-        ".vscode/changelists.json"
+        "resources/js/pages/auth/login.tsx",
+        ".vscode/changelists.json",
+        "resources/js/pages/auth/register.tsx",
+        "resources/js/pages/auth/forgot-password.tsx"
       ]
     }
   ],

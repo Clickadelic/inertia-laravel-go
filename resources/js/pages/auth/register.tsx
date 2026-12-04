@@ -1,7 +1,7 @@
 import AuthLayout from "@/layouts/auth-layout";
 import { Link, useForm } from "@inertiajs/react";
 import type { ChangeEvent } from "react";
-import FormInput from "@/components/shared/form-input";
+import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
 export default function Register() {
@@ -15,13 +15,13 @@ export default function Register() {
 	return (
 		<AuthLayout heading="Register" subheading="Create a new account">
 			<form className="flex flex-col gap-2 mb-3" onSubmit={submit}>
-				<FormInput type="text" autoComplete="name" name="name" placeholder="Name" aria-label="Name" value={form.data.name} onChange={event => form.setData("name", event.target.value)} />
+				<Input type="text" autoComplete="name" name="name" placeholder="Name" aria-label="Name" value={form.data.name} onChange={event => form.setData("name", event.target.value)} />
 				{form.errors.name && (
 					<p role="alert" className="text-sm text-destructive">
 						{form.errors.name}
 					</p>
 				)}
-				<FormInput
+				<Input
 					type="email"
 					autoComplete="email"
 					name="email"
@@ -35,7 +35,7 @@ export default function Register() {
 						{form.errors.email}
 					</p>
 				)}
-				<FormInput
+				<Input
 					type="password"
 					autoComplete="new-password"
 					name="password"
@@ -49,7 +49,7 @@ export default function Register() {
 						{form.errors.password}
 					</p>
 				)}
-				<FormInput
+				<Input
 					type="password"
 					autoComplete="new-password"
 					name="password_confirmation"

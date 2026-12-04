@@ -2,7 +2,7 @@ import AuthLayout from "@/layouts/auth-layout";
 import { Link, useForm } from "@inertiajs/react";
 import type { ChangeEvent } from "react";
 import { Button } from "@/components/ui/button";
-import FormInput from "@/components/shared/form-input";
+import { Input } from "@/components/ui/input";
 
 export default function Login() {
 	const form = useForm({ email: "", password: "" });
@@ -15,7 +15,7 @@ export default function Login() {
 	return (
 		<AuthLayout heading="Login" subheading="Welcome back!">
 			<form className="flex flex-col gap-2 mb-3" onSubmit={submit}>
-				<FormInput
+				<Input
 					type="email"
 					autoComplete="email"
 					name="email"
@@ -29,7 +29,7 @@ export default function Login() {
 						{form.errors.email}
 					</p>
 				)}
-				<FormInput
+				<Input
 					type="password"
 					autoComplete="current-password"
 					name="password"
