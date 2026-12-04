@@ -3,18 +3,17 @@
     {
       "name": "Default",
       "files": [
+        "resources/js/components/shared/public-header.tsx",
         ".vscode/changelists.json",
-        "resources/js/layouts/dashboard-layout.tsx",
+        "resources/js/layouts/public-layout.tsx",
+        "resources/js/components/shared/theme-toggle.tsx",
+        "resources/js/hooks/use-auth.ts",
+        "handlers/welcome/welcome.go",
+        "bootstrap/app.go",
+        "resources/js/pages/welcome.tsx",
         "resources/js/components/ui/button.tsx",
-        "resources/js/components/shared/app-sidebar.tsx",
-        "resources/js/components/ui/separator.tsx",
-        "resources/js/components/ui/sheet.tsx",
-        "resources/js/components/ui/sidebar.tsx",
-        "resources/js/components/ui/skeleton.tsx",
-        "resources/js/components/ui/tooltip.tsx",
-        "resources/js/hooks/use-mobile.ts",
-        "handlers/dashboard/dashboard.go",
-        "resources/js/pages/dashboard/index.tsx"
+        "resources/js/components/ui/input.tsx",
+        "resources/js/components/shared/public-footer.tsx"
       ]
     }
   ],
