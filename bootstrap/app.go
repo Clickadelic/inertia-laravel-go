@@ -8,6 +8,7 @@ import (
 	"go.laravel.com/db/mysql"
 	"go.laravel.com/db/postgres"
 	"go.laravel.com/db/sqlite"
+	"go.laravel.com/head"
 	"go.laravel.com/inertia"
 	"go.laravel.com/web"
 
@@ -30,6 +31,12 @@ func Options() laravel.Options {
 			API:      routes.API,
 			Channels: routes.Channels,
 			Health:   "/up",
+		},
+		Head: head.Config{
+			Defaults: head.Head{
+				Title:         "Laravel Go",
+				TitleTemplate: "%s | Laravel Go",
+			},
 		},
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 			m.Web.Append(auth.Session[models.User]{})

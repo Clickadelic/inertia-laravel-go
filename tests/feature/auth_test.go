@@ -16,8 +16,16 @@ import (
 func TestAuthPagesRender(t *testing.T) {
 	client := tests.New(t)
 
-	client.Get("/auth/login").AssertOK().AssertInertia("auth/login")
-	client.Get("/auth/register").AssertOK().AssertInertia("auth/register")
+	client.Get("/auth/login").AssertOK().AssertTitle("Login | Laravel Go").AssertInertia("auth/login")
+	client.Get("/auth/register").AssertOK().AssertTitle("Register | Laravel Go").AssertInertia("auth/register")
+	client.Get("/auth/forgot-password").AssertOK().AssertTitle("Forgot Password | Laravel Go")
+}
+
+func TestDashboardTitle(t *testing.T) {
+	client := tests.New(t)
+	user := client.Create(factories.User)
+
+	client.ActingAs(&user).Get("/dashboard").AssertOK().AssertTitle("Dashboard | Laravel Go")
 }
 
 func TestRegistrationAndLogout(t *testing.T) {
