@@ -35,11 +35,9 @@ export function AppSidebar({ name }: { name: string }) {
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton size="lg" render={<Link href="/" />}>
-              <span className="flex size-8 items-center justify-center rounded-lg bg-sidebar-primary font-semibold text-sidebar-primary-foreground">
-                LG
-              </span>
-              <span className="font-semibold">Laravel Go</span>
+            <SidebarMenuButton size="lg" className="group-data-[collapsible=icon]:justify-center" render={<Link href="/" aria-label="Laravel Go home" />}>
+              <img src="/favicon.svg" alt="" className="size-6 shrink-0" />
+              <span className="font-semibold group-data-[collapsible=icon]:hidden">Laravel Go</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
@@ -51,7 +49,7 @@ export function AppSidebar({ name }: { name: string }) {
           <SidebarGroupContent>
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton render={<Link href="/dashboard" />} isActive={path === "/dashboard" || path.startsWith("/dashboard/")}>
+                <SidebarMenuButton tooltip="Dashboard" render={<Link href="/dashboard" />} isActive={path === "/dashboard" || path.startsWith("/dashboard/")}>
                   <LayoutDashboard />
                   <span>Dashboard</span>
                 </SidebarMenuButton>
@@ -64,7 +62,7 @@ export function AppSidebar({ name }: { name: string }) {
           <SidebarGroupContent>
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton render={<Link href="/" />} isActive={path === "/"}>
+                <SidebarMenuButton tooltip="Home" render={<Link href="/" />} isActive={path === "/"}>
                   <Home />
                   <span>Home</span>
                 </SidebarMenuButton>
