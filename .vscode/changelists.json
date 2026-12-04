@@ -3,8 +3,10 @@
     {
       "name": "Default",
       "files": [
+        "resources/js/pages/auth/register.tsx",
         ".vscode/changelists.json",
-        "resources/js/pages/auth/register.tsx"
+        "package-lock.json",
+        "resources/views/app.html"
       ]
     }
   ],

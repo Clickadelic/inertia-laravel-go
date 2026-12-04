@@ -36,7 +36,7 @@ func Options() laravel.Options {
 
 			m.Web.Append(inertia.Middleware{
 				Share:          share,
-				ErrorPage:      "Error",
+				ErrorPage:      "error",
 				EncryptHistory: true,
 			})
 		},

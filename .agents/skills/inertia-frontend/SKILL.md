@@ -11,7 +11,7 @@ Consult `<docs>/inertia.md` (via `.agents/skills/writing-laravel-go-apps/scripts
 
 - `resources/js/app.tsx` — Inertia client entry point.
 - `resources/js/pages/` — Page components matching `inertia.Render("Posts/Index", ...)` → `resources/js/pages/Posts/Index.tsx`.
-- `resources/js/pages/Error.tsx` — Custom Inertia error page.
+- `resources/js/pages/error.tsx` — Custom Inertia error page.
 - `resources/views/app.html` — Root HTML template.
 - `resources/css/app.css` — Tailwind CSS v4 entry point.
 - `bootstrap/app.go` — `inertia.Middleware` configuration, shared props (`share`), and error page.

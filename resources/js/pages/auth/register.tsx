@@ -1,13 +1,13 @@
 import AuthLayout from "@/layouts/auth-layout";
 import { Link, useForm } from "@inertiajs/react";
-import type { FormEvent } from "react";
+import type { ChangeEvent } from "react";
 import FormInput from "@/components/shared/form-input";
 import { Button } from "@/components/ui/button";
 
 export default function Register() {
 	const form = useForm({ name: "", email: "", password: "", password_confirmation: "" });
 
-	function submit(event: FormEvent<HTMLFormElement>) {
+	function submit(event: ChangeEvent<HTMLFormElement>) {
 		event.preventDefault();
 		form.post("/auth/register", { onFinish: () => form.reset("password", "password_confirmation") });
 	}
