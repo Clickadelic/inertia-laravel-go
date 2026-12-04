@@ -3,10 +3,18 @@
     {
       "name": "Default",
       "files": [
-        "resources/js/pages/auth/login.tsx",
         ".vscode/changelists.json",
-        "resources/js/pages/auth/register.tsx",
-        "resources/js/pages/auth/forgot-password.tsx"
+        "resources/js/layouts/dashboard-layout.tsx",
+        "resources/js/components/ui/button.tsx",
+        "resources/js/components/shared/app-sidebar.tsx",
+        "resources/js/components/ui/separator.tsx",
+        "resources/js/components/ui/sheet.tsx",
+        "resources/js/components/ui/sidebar.tsx",
+        "resources/js/components/ui/skeleton.tsx",
+        "resources/js/components/ui/tooltip.tsx",
+        "resources/js/hooks/use-mobile.ts",
+        "handlers/dashboard/dashboard.go",
+        "resources/js/pages/dashboard/index.tsx"
       ]
     }
   ],

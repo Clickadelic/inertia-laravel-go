@@ -9,5 +9,5 @@ import (
 
 func Show(r *web.Request) *web.Response {
 	user := models.CurrentUser(r)
-	return inertia.Render("Dashboard", inertia.Props{"name": user.Name})
+	return inertia.Render("dashboard/index", inertia.Props{"name": user.Name})
 }
