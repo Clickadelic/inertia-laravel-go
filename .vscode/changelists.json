@@ -3,10 +3,8 @@
     {
       "name": "Default",
       "files": [
-        "resources/css/app.css",
-        ".vscode/changelists.json",
-        "resources/js/components/shared/public-header.tsx",
-        "resources/js/components/shared/theme-toggle.tsx"
+        "resources/js/components/shared/theme-toggle.tsx",
+        ".vscode/changelists.json"
       ]
     }
   ],

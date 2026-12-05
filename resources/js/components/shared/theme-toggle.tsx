@@ -25,7 +25,7 @@ export default function ThemeToggle({ className }: ThemeToggleProps) {
 				render={
 					<Button
 						size="icon"
-						className="border border-transparent sm:border-primary hover:cursor-pointer hover:border-primary hover:text-primary dark:hover:text-primary dark:hover:border-primary"
+						className="border border-transparent sm:border-primary hover:cursor-pointer hover:border-primary hover:text-primary-foreground dark:hover:text-primary-foreground dark:hover:border-primary"
 					/>
 				}
 			>
