@@ -1,8 +1,8 @@
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
+import { Button } from "@/components/ui/button";
 import { Moon, Sun } from "lucide-react";
 import { BsGear } from "react-icons/bs";
-
 import { useTheme } from "@/components/shared/theme-provider";
 import { cn } from "@/lib/utils";
 
@@ -21,9 +21,16 @@ export default function ThemeToggle({ className }: ThemeToggleProps) {
 	const { theme, setTheme } = useTheme();
 	return (
 		<DropdownMenu>
-			<DropdownMenuTrigger className={cn("border border-transparent hover:cursor-pointer", className)}>
-				{theme === "light" && <Sun className="size-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />}
-				{theme === "dark" && <Moon className="size-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />}
+			<DropdownMenuTrigger
+				render={
+					<Button
+						size="icon"
+						className="border border-transparent sm:border-primary hover:cursor-pointer hover:border-primary hover:text-primary dark:hover:text-primary dark:hover:border-primary"
+					/>
+				}
+			>
+				<Sun className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
+				<Moon className="absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
 				<span className="sr-only">Theme umschalten</span>
 			</DropdownMenuTrigger>
 			<DropdownMenuContent align="end" className="mt-3 sm:w-36 bg-white/30 dark:bg-neutral-800/30 p-1 rounded-lg backdrop backdrop-blur border-0">
